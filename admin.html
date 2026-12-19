@@ -40,6 +40,7 @@ header{
 .brand{font-weight:800}
 .brand span{color:var(--gold)}
 button{cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
 .logout{
   border:1px solid var(--line);
   background:#202e39;
@@ -79,7 +80,7 @@ button{cursor:pointer}
 .tile small{color:var(--muted)}
 .tile strong{
   display:block;
-  font-size:21px;
+  font-size:19px;
   margin-top:9px;
   overflow-wrap:anywhere;
 }
@@ -96,7 +97,7 @@ label{
   color:#dce2e6;
   margin:10px 0 7px;
 }
-input,textarea{
+input{
   width:100%;
   padding:12px;
   border-radius:10px;
@@ -105,7 +106,7 @@ input,textarea{
   color:white;
   font:inherit;
 }
-textarea{min-height:90px;resize:vertical}
+input:focus{outline:1px solid var(--gold)}
 .check{
   display:flex;
   align-items:center;
@@ -145,6 +146,13 @@ textarea{min-height:90px;resize:vertical}
   border-radius:9px;
   font-size:13px;
 }
+.links a:hover{background:#263744}
+footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:25px 12px;
+}
 @media(max-width:700px){
   .grid{grid-template-columns:1fr}
   .formgrid{grid-template-columns:1fr}
@@ -176,8 +184,8 @@ textarea{min-height:90px;resize:vertical}
 
   <div class="notice">
     Selamat datang di panel pengelolaan Roman Yosi AI Studio.
-    Jangan memasukkan API key rahasia atau kata sandi layanan AI
-    ke dalam halaman publik ini.
+    Jangan memasukkan API key rahasia, kata sandi layanan AI,
+    atau kunci pribadi ke dalam halaman publik.
   </div>
 
   <section class="grid">
@@ -194,7 +202,7 @@ textarea{min-height:90px;resize:vertical}
 
     <div class="tile">
       <small>Nama aplikasi</small>
-      <strong>Roman Yosi AI</strong>
+      <strong>Roman Yosi AI Studio</strong>
     </div>
 
   </section>
@@ -203,13 +211,13 @@ textarea{min-height:90px;resize:vertical}
     <h2>Pengaturan website</h2>
 
     <div class="formgrid">
-
       <div>
         <label for="siteName">Nama website</label>
         <input
           id="siteName"
           maxlength="80"
           value="Roman Yosi AI Studio"
+          placeholder="Nama website"
         >
       </div>
 
@@ -221,7 +229,6 @@ textarea{min-height:90px;resize:vertical}
           placeholder="Tulis pengumuman website"
         >
       </div>
-
     </div>
 
     <label class="check">
@@ -229,7 +236,7 @@ textarea{min-height:90px;resize:vertical}
       Aktifkan mode pemeliharaan
     </label>
 
-    <button class="save" id="saveBtn" type="button">
+    <button class="save" id="saveBtn" type="button" disabled>
       Simpan pengaturan
     </button>
 
@@ -252,225 +259,260 @@ textarea{min-height:90px;resize:vertical}
 
 </main>
 
+<footer>
+  Roman Yosi AI Studio · Panel Administrator
+</footer>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-
 // =====================================
 // KONFIGURASI FIREBASE
-// Gunakan konfigurasi yang sama dengan login.html
 // =====================================
 
 const firebaseConfig = {
-  apiKey: "GANTI_DENGAN_API_KEY",
-  authDomain: "GANTI_PROJECT_ID.firebaseapp.com",
-  projectId: "GANTI_PROJECT_ID",
-  appId: "GANTI_DENGAN_APP_ID"
+  apiKey: "AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
+  authDomain: "project-64e53280-0320-4925-817.firebaseapp.com",
+  projectId: "project-64e53280-0320-4925-817",
+  storageBucket: "project-64e53280-0320-4925-817.firebasestorage.app",
+  messagingSenderId: "96614795621",
+  appId: "1:96614795621:web:d873717f49c8d67e75798c",
+  measurementId: "G-GW0S412H27"
 };
 
 // =====================================
 // UID ADMINISTRATOR
-// Ganti dengan UID akun admin Firebase
 // =====================================
 
-const ADMIN_UID = "GANTI_DENGAN_UID_ADMIN";
+const ADMIN_UID = "Rbkr4qSTleR5NrSkV6QRSYKkWu13";
+
+// =====================================
+// ELEMEN HALAMAN
+// =====================================
 
 const info = document.getElementById("accountInfo");
 const status = document.getElementById("saveStatus");
 const saveBtn = document.getElementById("saveBtn");
+const logoutBtn = document.getElementById("logoutBtn");
+const firebaseStatus = document.getElementById("firebaseStatus");
+const modeStatus = document.getElementById("modeStatus");
 
-const ready =
-  firebaseConfig.apiKey !== "GANTI_DENGAN_API_KEY" &&
-  firebaseConfig.projectId !== "GANTI_PROJECT_ID" &&
-  firebaseConfig.appId !== "GANTI_DENGAN_APP_ID";
+let auth = null;
+let db = null;
+let adminReady = false;
 
-if (!ready) {
+// =====================================
+// PESAN STATUS
+// =====================================
 
-  info.textContent =
-    "Firebase belum dikonfigurasi. Lengkapi konfigurasi terlebih dahulu.";
+function showStatus(message, type = "") {
+  status.textContent = message;
+  status.className = "status " + type;
+}
 
-  document.getElementById("firebaseStatus").textContent =
-    "Belum diatur";
+// =====================================
+// INISIALISASI FIREBASE
+// =====================================
 
+try {
+  if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+  }
+
+  auth = firebase.auth();
+  db = firebase.firestore();
+
+  firebaseStatus.textContent = "Terhubung";
+
+} catch (error) {
+  firebaseStatus.textContent = "Gagal terhubung";
+  info.textContent = "Kesalahan Firebase: " + error.message;
+  showStatus(error.message, "error");
   saveBtn.disabled = true;
+}
 
-  document.getElementById("logoutBtn").disabled = true;
+// =====================================
+// MEMUAT PENGATURAN WEBSITE
+// =====================================
 
-} else {
+async function loadSettings() {
+  showStatus("Memuat pengaturan...");
 
-  firebase.initializeApp(firebaseConfig);
+  try {
+    const snap = await db
+      .collection("studio_settings")
+      .doc("main")
+      .get();
 
-  const auth = firebase.auth();
-  const db = firebase.firestore();
+    const data = snap.exists ? snap.data() : {};
 
-  document.getElementById("firebaseStatus").textContent =
-    "Terhubung";
+    document.getElementById("siteName").value =
+      data.siteName || "Roman Yosi AI Studio";
 
-  // =====================================
-  // PEMERIKSAAN AKUN ADMIN
-  // =====================================
+    document.getElementById("announcement").value =
+      data.announcement || "";
+
+    document.getElementById("maintenance").checked =
+      data.maintenance === true;
+
+    modeStatus.textContent =
+      data.maintenance === true ? "Pemeliharaan" : "Normal";
+
+    showStatus(
+      snap.exists
+        ? "Pengaturan berhasil dimuat."
+        : "Belum ada pengaturan tersimpan. Kamu dapat membuat pengaturan baru.",
+      "ok"
+    );
+
+  } catch (error) {
+    showStatus(
+      "Gagal membaca pengaturan: " + error.message,
+      "error"
+    );
+
+    modeStatus.textContent = "Tidak tersedia";
+  }
+}
+
+// =====================================
+// PEMERIKSAAN LOGIN DAN UID ADMIN
+// =====================================
+
+if (auth && db) {
 
   auth.onAuthStateChanged(async user => {
 
+    adminReady = false;
+    saveBtn.disabled = true;
+
     if (!user) {
+      info.textContent = "Kamu belum masuk. Mengalihkan ke halaman login...";
       window.location.replace("./login.html");
       return;
     }
 
-    if (
-      ADMIN_UID === "GANTI_DENGAN_UID_ADMIN" ||
-      user.uid !== ADMIN_UID
-    ) {
+    if (user.uid !== ADMIN_UID) {
+      info.textContent = "Akun ini tidak memiliki akses administrator.";
+      firebaseStatus.textContent = "Akses ditolak";
 
-      info.textContent =
-        "Akun tidak memiliki akses administrator.";
-
-      document.getElementById("firebaseStatus").textContent =
-        "Akses ditolak";
-
-      saveBtn.disabled = true;
-
-      await auth.signOut();
-
-      alert(
-        "Akun ini bukan administrator. Silakan masuk menggunakan akun admin."
-      );
+      try {
+        await auth.signOut();
+      } catch (error) {
+        console.error("Gagal keluar:", error);
+      }
 
       window.location.replace("./login.html");
       return;
     }
+
+    adminReady = true;
 
     info.textContent =
       "Administrator masuk: " + (user.email || user.uid);
+
+    saveBtn.disabled = false;
 
     await loadSettings();
 
   });
 
-  // =====================================
-  // MEMUAT PENGATURAN
-  // =====================================
+}
 
-  async function loadSettings() {
+// =====================================
+// MENYIMPAN PENGATURAN
+// =====================================
 
-    try {
+saveBtn.addEventListener("click", async () => {
 
-      const snap = await db
-        .collection("studio_settings")
-        .doc("main")
-        .get();
+  const user = auth ? auth.currentUser : null;
 
-      const data = snap.exists ? snap.data() : {};
-
-      document.getElementById("siteName").value =
-        data.siteName || "Roman Yosi AI Studio";
-
-      document.getElementById("announcement").value =
-        data.announcement || "";
-
-      document.getElementById("maintenance").checked =
-        data.maintenance === true;
-
-      document.getElementById("modeStatus").textContent =
-        data.maintenance ? "Pemeliharaan" : "Normal";
-
-    } catch (error) {
-
-      status.textContent =
-        "Gagal membaca pengaturan: " + error.message;
-
-      status.className = "status error";
-
-      document.getElementById("modeStatus").textContent =
-        "Belum tersedia";
-
-    }
+  if (!adminReady || !user || user.uid !== ADMIN_UID) {
+    showStatus("Akses ditolak. Silakan masuk kembali.", "error");
+    return;
   }
 
-  // =====================================
-  // MENYIMPAN PENGATURAN
-  // =====================================
+  saveBtn.disabled = true;
+  saveBtn.textContent = "Menyimpan...";
+  showStatus("Sedang menyimpan pengaturan...");
 
-  saveBtn.addEventListener("click", async () => {
+  try {
 
-    const user = auth.currentUser;
+    const siteName =
+      document.getElementById("siteName").value.trim();
 
-    if (!user || user.uid !== ADMIN_UID) {
-      status.textContent = "Akses ditolak.";
-      status.className = "status error";
-      return;
-    }
+    const announcement =
+      document.getElementById("announcement").value.trim();
 
-    saveBtn.disabled = true;
-    status.textContent = "Menyimpan...";
-    status.className = "status";
+    const maintenance =
+      document.getElementById("maintenance").checked;
 
-    try {
+    await db
+      .collection("studio_settings")
+      .doc("main")
+      .set({
+        siteName: siteName || "Roman Yosi AI Studio",
+        announcement: announcement,
+        maintenance: maintenance,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+        updatedBy: user.uid
+      }, { merge: true });
 
-      const maintenance =
-        document.getElementById("maintenance").checked;
+    modeStatus.textContent =
+      maintenance ? "Pemeliharaan" : "Normal";
 
-      await db
-        .collection("studio_settings")
-        .doc("main")
-        .set({
+    showStatus("Pengaturan berhasil disimpan.", "ok");
 
-          siteName:
-            document.getElementById("siteName").value.trim() ||
-            "Roman Yosi AI Studio",
+  } catch (error) {
 
-          announcement:
-            document.getElementById("announcement").value.trim(),
+    console.error("Firestore error:", error);
 
-          maintenance: maintenance,
+    showStatus(
+      "Gagal menyimpan: " + error.message +
+      ". Periksa Firestore Security Rules.",
+      "error"
+    );
 
-          updatedAt:
-            firebase.firestore.FieldValue.serverTimestamp(),
+  } finally {
 
-          updatedBy: user.uid
+    saveBtn.disabled = !adminReady;
+    saveBtn.textContent = "Simpan pengaturan";
 
-        }, { merge: true });
+  }
 
-      document.getElementById("modeStatus").textContent =
-        maintenance ? "Pemeliharaan" : "Normal";
+});
 
-      status.textContent =
-        "Pengaturan berhasil disimpan.";
+// =====================================
+// KELUAR DARI AKUN
+// =====================================
 
-      status.className = "status ok";
+logoutBtn.addEventListener("click", async () => {
 
-    } catch (error) {
+  if (!auth) {
+    window.location.replace("./login.html");
+    return;
+  }
 
-      status.textContent =
-        "Gagal menyimpan. Periksa Firestore Rules: " +
-        error.message;
+  logoutBtn.disabled = true;
+  logoutBtn.textContent = "Keluar...";
 
-      status.className = "status error";
+  try {
+    await auth.signOut();
+    window.location.replace("./login.html");
 
-    } finally {
+  } catch (error) {
+    logoutBtn.disabled = false;
+    logoutBtn.textContent = "Keluar";
 
-      saveBtn.disabled = false;
+    showStatus(
+      "Gagal keluar: " + error.message,
+      "error"
+    );
+  }
 
-    }
-
-  });
-
-  // =====================================
-  // KELUAR
-  // =====================================
-
-  document.getElementById("logoutBtn")
-    .addEventListener("click", async () => {
-
-      await auth.signOut();
-
-      window.location.href = "./login.html";
-
-    });
-
-}
+});
 
 </script>
 
