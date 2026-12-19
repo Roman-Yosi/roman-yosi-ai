@@ -615,7 +615,7 @@ height:100dvh;box-shadow:20px 0 50px #0008
    </div>
    <div class="card" style="padding:15px">
     <b>Status integrasi</b>
-    <p class="sub">Firebase: menunggu konfigurasi<br>AI API: belum dihubungkan<br>Penyimpanan media: belum dihubungkan<br>Login pengguna: belum diaktifkan</p>
+    <p class="sub">Firebase: terhubung untuk pengumuman<br>AI API: belum dihubungkan<br>Penyimpanan media: belum dihubungkan<br>Login pengguna: belum diaktifkan</p>
    </div>
   </div>
   <div class="notice">Jangan menaruh API key rahasia di file HTML atau repository publik. Gunakan backend/server untuk memanggil layanan AI dan membatasi penggunaan.</div>
@@ -702,11 +702,15 @@ height:100dvh;box-shadow:20px 0 50px #0008
    </div>
    <div class="announcement-date" id="announcementDate"></div>
    <div class="announcement-state" id="announcementState">
-    Informasi pengumuman website.
+    Menghubungkan ke pengumuman website...
    </div>
   </div>
  </div>
 </div>
+
+<!-- FIREBASE COMPAT SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
 "use strict";
@@ -1156,69 +1160,166 @@ document.getElementById("clearHistory").addEventListener("click",()=>{
 updateCount();
 updateDomain();
 
-/* PENGUMUMAN WEBSITE */
+/* ==========================================
+   PENGUMUMAN WEBSITE - FIREBASE REALTIME
+========================================== */
+
 const announcementModal=document.getElementById("announcementModal");
 const announcementContent=document.getElementById("announcementContent");
 const announcementDate=document.getElementById("announcementDate");
 const announcementState=document.getElementById("announcementState");
 
 function openAnnouncement(){
+ if(!announcementModal) return;
+
  announcementModal.classList.add("show");
  document.body.style.overflow="hidden";
 }
 
 function closeAnnouncement(){
+ if(!announcementModal) return;
+
  announcementModal.classList.remove("show");
  document.body.style.overflow="";
 }
 
-document.getElementById("announcementBtn").addEventListener("click",openAnnouncement);
-document.getElementById("heroAnnouncementBtn").addEventListener("click",openAnnouncement);
-document.getElementById("sideAnnouncement").addEventListener("click",()=>{
- closeMenu();
- openAnnouncement();
-});
+document.getElementById("announcementBtn")
+ .addEventListener("click",openAnnouncement);
 
-document.getElementById("closeAnnouncement").addEventListener("click",closeAnnouncement);
+document.getElementById("heroAnnouncementBtn")
+ .addEventListener("click",openAnnouncement);
+
+document.getElementById("sideAnnouncement")
+ .addEventListener("click",()=>{
+  closeMenu();
+  openAnnouncement();
+ });
+
+document.getElementById("closeAnnouncement")
+ .addEventListener("click",closeAnnouncement);
 
 announcementModal.addEventListener("click",event=>{
- if(event.target===announcementModal) closeAnnouncement();
+ if(event.target===announcementModal){
+  closeAnnouncement();
+ }
 });
 
 document.addEventListener("keydown",event=>{
- if(event.key==="Escape") closeAnnouncement();
+ if(event.key==="Escape"){
+  closeAnnouncement();
+ }
 });
 
-/*
- * Koneksi Firebase akan dipasang setelah firebaseConfig dari admin.html
- * tersedia. Data yang dibaca:
- * Firestore > studio_settings > main > announcement
- *
- * Jangan mengaktifkan akses tulis publik.
- */
-function showAnnouncement(text,date){
- const message=String(text||"").trim();
+function showAnnouncement(message,date=""){
+ const text=String(message||"").trim();
 
- if(!message){
-  announcementContent.textContent="Belum ada pengumuman saat ini. Silakan periksa kembali nanti.";
+ if(!text){
+  announcementContent.textContent=
+   "Belum ada pengumuman saat ini. Silakan periksa kembali nanti.";
+
   announcementDate.textContent="";
-  announcementState.textContent="Belum ada pengumuman yang diterbitkan Admin.";
+  announcementState.textContent=
+   "Belum ada pengumuman yang diterbitkan Admin.";
+
   return;
  }
 
- announcementContent.textContent=message;
+ announcementContent.textContent=text;
+
  announcementDate.textContent=date
   ?"Diperbarui: "+date
   :"Pengumuman Roman Yosi AI Studio";
- announcementState.textContent="Informasi resmi dari pengelola website.";
+
+ announcementState.textContent=
+  "Informasi resmi dari pengelola website.";
 }
 
-/* Tampilan awal sebelum Firebase dikonfigurasi */
+/* Pesan awal sebelum data Firebase berhasil dimuat */
 showAnnouncement(
- "Selamat datang di Roman Yosi AI Studio. Terima kasih telah mengunjungi website kami.",
- ""
+ "Selamat datang di Roman Yosi AI Studio. Terima kasih telah mengunjungi website kami."
 );
-announcementState.textContent="Koneksi pengumuman Admin menunggu konfigurasi Firebase.";
+
+announcementState.textContent="Menghubungkan ke pengumuman website...";
+
+/* Konfigurasi Firebase yang sama dengan admin.html */
+const firebaseConfig={
+ apiKey:"AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
+ authDomain:"project-64e53280-0320-4925-817.firebaseapp.com",
+ projectId:"project-64e53280-0320-4925-817",
+ storageBucket:"project-64e53280-0320-4925-817.firebasestorage.app",
+ messagingSenderId:"96614795621",
+ appId:"1:96614795621:web:d873717f49c8d67e75798c",
+ measurementId:"G-GW0S412H27"
+};
+
+try{
+
+ if(typeof firebase==="undefined"){
+  throw new Error("Firebase SDK tidak berhasil dimuat.");
+ }
+
+ if(!firebase.apps.length){
+  firebase.initializeApp(firebaseConfig);
+ }
+
+ const announcementDB=firebase.firestore();
+
+ /*
+  * Membaca dokumen:
+  * studio_settings/main
+  *
+  * Field:
+  * announcement
+  * updatedAt
+  *
+  * onSnapshot membuat pengumuman diperbarui otomatis
+  * ketika Admin menyimpan perubahan.
+  */
+
+ announcementDB
+  .collection("studio_settings")
+  .doc("main")
+  .onSnapshot(snapshot=>{
+
+   if(!snapshot.exists){
+    showAnnouncement("");
+    return;
+   }
+
+   const data=snapshot.data()||{};
+   const message=data.announcement||"";
+
+   let formattedDate="";
+
+   if(
+    data.updatedAt &&
+    typeof data.updatedAt.toDate==="function"
+   ){
+    formattedDate=data.updatedAt
+     .toDate()
+     .toLocaleString("id-ID");
+   }
+
+   showAnnouncement(message,formattedDate);
+
+  },error=>{
+
+   console.error("Gagal membaca pengumuman Firebase:",error);
+
+   announcementState.textContent=
+    "Pengumuman belum dapat dimuat. Periksa aturan akses Firestore.";
+
+  });
+
+}catch(error){
+
+ console.error("Kesalahan koneksi Firebase:",error);
+
+ announcementState.textContent=
+  "Koneksi Firebase gagal. Periksa konfigurasi Firebase dan pemuatan SDK.";
+
+}
+
 </script>
 </body>
 </html>
