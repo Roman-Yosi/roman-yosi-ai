@@ -9,38 +9,34 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 
 <title>Roman Yosi AI Studio - AI Pembuat Video, Film, Gambar, Musik dan Website</title>
-
-<meta name="description" content="Roman Yosi AI Studio menyediakan alat bantu AI untuk membuat konsep video, film, gambar, musik, suara, artikel, website, dan berbagai karya kreatif dalam satu platform.">
+<meta name="description" content="Roman Yosi AI Studio menyediakan alat bantu AI untuk membuat konsep video, film, gambar, musik, suara, artikel, website, dan berbagai karya kreatif.">
+<meta name="keywords" content="Roman Yosi AI Studio, AI pembuat video, AI pembuat film, AI gambar, AI musik, AI suara, AI penulis artikel, AI pembuat website">
 
 <link rel="canonical" href="https://roman-yosi.github.io/roman-yosi-ai/">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
 <meta property="og:site_name" content="Roman Yosi AI Studio">
-<meta property="og:title" content="Roman Yosi AI Studio - Platform AI Kreatif">
-<meta property="og:description" content="Jelajahi alat bantu AI pembuat video, film, gambar, musik, suara, artikel, dan website.">
+<meta property="og:title" content="Roman Yosi AI Studio">
+<meta property="og:description" content="Jelajahi alat bantu AI untuk video, film, gambar, musik, suara, artikel, dan website.">
 <meta property="og:url" content="https://roman-yosi.github.io/roman-yosi-ai/">
-
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Roman Yosi AI Studio">
-<meta name="twitter:description" content="Platform alat bantu AI untuk video, film, gambar, musik, suara, artikel, dan website.">
+<meta name="twitter:description" content="Platform alat bantu AI untuk berbagai karya kreatif.">
 
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Roman Yosi AI Studio",
-  "alternateName": "Roman Yosi AI",
-  "url": "https://roman-yosi.github.io/roman-yosi-ai/",
-  "description": "Platform alat bantu AI untuk menyusun konsep video, film, gambar, musik, suara, artikel, dan website.",
-  "applicationCategory": "MultimediaApplication",
-  "operatingSystem": "Any",
-  "inLanguage": "id-ID",
-  "author": {
-    "@type": "Person",
-    "name": "Roman Yosi"
-  },
-  "featureList": [
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Roman Yosi AI Studio",
+  "alternateName":"Roman Yosi AI",
+  "url":"https://roman-yosi.github.io/roman-yosi-ai/",
+  "description":"Platform alat bantu AI untuk menyusun konsep video, film, gambar, musik, suara, artikel, dan website.",
+  "applicationCategory":"MultimediaApplication",
+  "operatingSystem":"Any",
+  "inLanguage":"id-ID",
+  "author":{"@type":"Person","name":"Roman Yosi"},
+  "featureList":[
     "AI Pembuat Video",
     "AI Pembuat Film",
     "AI Pembuat Gambar",
@@ -55,11 +51,17 @@
 
 <style>
 :root{
---bg:#0b0e16;--panel:#141a29;--panel2:#1b2334;
---line:#2a344a;--gold:#e8bd67;--text:#f5f6fa;
---muted:#aab3c5;--green:#55d6a0;--blue:#8297ff
+--bg:#0b0e16;
+--panel:#141a29;
+--panel2:#1b2334;
+--line:#2a344a;
+--gold:#e8bd67;
+--text:#f5f6fa;
+--muted:#aab3c5;
+--green:#55d6a0;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
 margin:0;
 background:radial-gradient(circle at 80% 0%,#24233c 0,transparent 34%),var(--bg);
@@ -67,19 +69,27 @@ color:var(--text);
 font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif
 }
 button,input,textarea,select{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
 button{cursor:pointer}
 a{color:inherit}
 .app{min-height:100vh;display:grid;grid-template-columns:252px 1fr}
 .sidebar{
-background:#0d111c;border-right:1px solid var(--line);
-padding:20px 15px;position:sticky;top:0;height:100vh;
-overflow:auto;z-index:20
+background:#0d111c;
+border-right:1px solid var(--line);
+padding:20px 15px;
+position:sticky;
+top:0;
+height:100vh;
+overflow-y:auto;
+z-index:30;
+transition:left .25s
 }
 .brand{display:flex;align-items:center;gap:11px;padding:5px 8px 22px}
 .logo{
 width:42px;height:42px;border-radius:13px;
 background:linear-gradient(135deg,#f5d58d,#a8752d);
-display:grid;place-items:center;color:#17120a;font-weight:900
+display:grid;place-items:center;
+color:#17120a;font-weight:900
 }
 .brand strong{display:block;font-size:14px}
 .brand small{color:var(--gold);letter-spacing:1.6px;font-size:10px}
@@ -88,35 +98,51 @@ color:#778198;font-size:10px;font-weight:800;
 letter-spacing:1.5px;padding:13px 10px 7px
 }
 .nav{display:grid;gap:4px}
-.nav button{
+.nav button,.nav a{
+width:100%;
 border:0;background:transparent;color:#b9c1d1;
-text-align:left;padding:10px 11px;border-radius:9px;
-display:flex;gap:11px;align-items:center;font-size:12px
+text-align:left;padding:11px;
+border-radius:9px;
+display:flex;gap:11px;align-items:center;
+font-size:12px;text-decoration:none
 }
-.nav button:hover,.nav button.active{background:#222b40;color:white}
+.nav button:hover,.nav a:hover,
+.nav button.active,.nav a.active{
+background:#222b40;color:white
+}
 .nav button.active{box-shadow:inset 3px 0 var(--gold)}
+.admin-link{
+margin-top:5px!important;
+border:1px solid #806638!important;
+color:var(--gold)!important
+}
+.admin-link:hover{background:#3a2d19!important}
 .side-note{
-margin-top:22px;background:#171e2d;border:1px solid var(--line);
-border-radius:12px;padding:12px;color:var(--muted);
-font-size:10px;line-height:1.6
+margin-top:22px;background:#171e2d;
+border:1px solid var(--line);
+border-radius:12px;padding:12px;
+color:var(--muted);font-size:10px;line-height:1.7
 }
 .main{min-width:0}
 .topbar{
-height:65px;border-bottom:1px solid var(--line);
+min-height:65px;border-bottom:1px solid var(--line);
 display:flex;align-items:center;justify-content:space-between;
-padding:0 28px;background:#0b0e16e8;position:sticky;
-top:0;z-index:10;backdrop-filter:blur(14px)
+gap:12px;padding:10px 28px;
+background:#0b0e16e8;position:sticky;
+top:0;z-index:20;backdrop-filter:blur(14px)
 }
 .crumb{font-size:12px;color:var(--muted)}
 .crumb b{color:white}
 .top-actions{display:flex;gap:10px;align-items:center}
 .status{
-font-size:10px;color:var(--green);border:1px solid #245943;
-background:#10271f;padding:7px 10px;border-radius:20px
+font-size:10px;color:var(--green);
+border:1px solid #245943;background:#10271f;
+padding:7px 10px;border-radius:20px
 }
 .avatar{
-width:32px;height:32px;border-radius:50%;background:#303a55;
-display:grid;place-items:center;font-size:11px;font-weight:800
+width:32px;height:32px;border-radius:50%;
+background:#303a55;display:grid;place-items:center;
+font-size:11px;font-weight:800
 }
 .mobile-menu{display:none}
 .content{max-width:1450px;margin:auto;padding:28px}
@@ -132,72 +158,86 @@ position:relative;overflow:hidden
 .hero p{color:#c1c6d4;max-width:680px;line-height:1.7;font-size:13px}
 .hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
 .btn{
-border:1px solid var(--line);border-radius:9px;padding:10px 14px;
-background:#20283a;color:white;font-weight:700;font-size:11px
+display:inline-flex;align-items:center;justify-content:center;
+border:1px solid var(--line);border-radius:9px;
+padding:10px 14px;background:#20283a;color:white;
+font-weight:700;font-size:11px;text-decoration:none
 }
 .btn.primary{
 background:linear-gradient(135deg,#f0ce83,#c18b3c);
 border:0;color:#17130c
 }
-.btn:hover{filter:brightness(1.12)}
+.btn:hover{filter:brightness(1.15)}
 .section-head{
-display:flex;justify-content:space-between;align-items:end;
-gap:15px;margin:26px 0 13px
+display:flex;justify-content:space-between;
+align-items:end;gap:15px;margin:26px 0 13px
 }
 .section-head h2{font-size:17px;margin:0}
 .section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:16px}
-.stat,.card,.workspace{background:var(--panel);border:1px solid var(--line);border-radius:13px}
+.stat,.card,.workspace{
+background:var(--panel);border:1px solid var(--line);border-radius:13px
+}
 .stat{padding:15px}
 .stat span{font-size:10px;color:var(--muted)}
 .stat strong{display:block;font-size:22px;margin-top:7px}
 .stat small{color:#8c96ac;font-size:10px}
 .tools{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .tool{
-padding:16px;text-align:left;color:var(--text);background:var(--panel);
-border:1px solid var(--line);border-radius:13px;min-height:135px;
-transition:.2s
+display:block;width:100%;padding:16px;text-align:left;
+color:var(--text);background:var(--panel);
+border:1px solid var(--line);border-radius:13px;
+min-height:135px;transition:.2s;text-decoration:none
 }
-.tool:hover{transform:translateY(-3px);border-color:#9a7844;background:#1b2232}
+button.tool{font-family:inherit}
+.tool:hover{
+transform:translateY(-3px);
+border-color:#9a7844;background:#1b2232
+}
 .tool-icon{font-size:23px}
 .tool h3{font-size:13px;margin:11px 0 5px}
 .tool p{font-size:10px;color:var(--muted);line-height:1.5;margin:0}
 .tag{
-display:inline-block;margin-top:9px;color:var(--gold);font-size:9px;
-border:1px solid #5d4b30;border-radius:20px;padding:4px 7px
+display:inline-block;margin-top:9px;color:var(--gold);
+font-size:9px;border:1px solid #5d4b30;
+border-radius:20px;padding:4px 7px
 }
 .workspace{padding:20px;margin-top:16px}
 .workspace h2{font-size:18px;margin:0 0 6px}
-.sub{font-size:11px;color:var(--muted);line-height:1.6;margin:0 0 17px}
+.sub{font-size:11px;color:var(--muted);line-height:1.7;margin:0 0 17px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 .field{display:grid;gap:6px}
 .field.full{grid-column:1/-1}
 .field label{font-size:10px;color:#c4cada;font-weight:700}
 .field input,.field textarea,.field select{
-width:100%;border:1px solid var(--line);border-radius:8px;
-background:#0e1421;color:white;padding:10px 11px;outline:none;font-size:12px
+width:100%;border:1px solid var(--line);
+border-radius:8px;background:#0e1421;color:white;
+padding:11px;outline:none;font-size:12px
 }
 .field textarea{min-height:115px;resize:vertical;line-height:1.6}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}
+.field input:focus,.field textarea:focus,.field select:focus{
+border-color:var(--gold)
+}
 .hint{font-size:10px;color:#8792a8}
 .result{
-display:none;margin-top:14px;padding:14px;border:1px dashed #52617d;
-border-radius:10px;background:#0e1421
+display:none;margin-top:14px;padding:14px;
+border:1px dashed #52617d;border-radius:10px;background:#0e1421
 }
 .result.show{display:block}
 .result pre{
-white-space:pre-wrap;word-break:break-word;color:#dce3f2;
-font:11px/1.7 ui-monospace,monospace;margin:8px 0
+white-space:pre-wrap;word-break:break-word;
+color:#dce3f2;font:11px/1.7 ui-monospace,monospace;
+margin:8px 0
 }
 .result-actions{display:flex;gap:8px;flex-wrap:wrap}
 .notice{
-border-left:3px solid var(--gold);background:#211d16;color:#d7c9a8;
-padding:11px 13px;border-radius:7px;font-size:10px;
-line-height:1.6;margin-top:14px
+border-left:3px solid var(--gold);background:#211d16;
+color:#d7c9a8;padding:11px 13px;border-radius:7px;
+font-size:10px;line-height:1.7;margin-top:14px
 }
 .history-empty{
-padding:25px;text-align:center;color:var(--muted);font-size:11px;
-border:1px dashed var(--line);border-radius:11px
+padding:25px;text-align:center;color:var(--muted);
+font-size:11px;border:1px dashed var(--line);border-radius:11px
 }
 .history-item{padding:11px;border-bottom:1px solid var(--line);font-size:11px}
 .history-item small{display:block;color:var(--muted);margin-top:5px}
@@ -218,6 +258,11 @@ color:var(--text);text-decoration:none
 .seo-links a:hover{border-color:var(--gold)}
 .seo-links strong{display:block;color:var(--gold);font-size:13px;margin-bottom:5px}
 .seo-links span{display:block;color:var(--muted);font-size:11px}
+.mobile-overlay{
+display:none;position:fixed;inset:0;
+background:#0009;z-index:25
+}
+.mobile-overlay.show{display:block}
 @media(max-width:1000px){
 .tools{grid-template-columns:repeat(2,1fr)}
 .stats{grid-template-columns:repeat(2,1fr)}
@@ -226,11 +271,11 @@ color:var(--text);text-decoration:none
 .app{display:block}
 .sidebar{
 position:fixed;left:-270px;top:0;width:252px;
-transition:.25s;box-shadow:20px 0 50px #0008
+height:100dvh;box-shadow:20px 0 50px #0008
 }
 .sidebar.open{left:0}
-.mobile-menu{display:inline-block}
-.topbar{padding:0 13px}
+.mobile-menu{display:inline-flex}
+.topbar{padding:10px 13px}
 .content{padding:17px 13px}
 .hero{padding:21px}
 .stats{gap:8px}
@@ -258,39 +303,46 @@ transition:.25s;box-shadow:20px 0 50px #0008
 
  <div class="nav-label">KREASI AI</div>
  <nav class="nav" id="nav">
-  <button class="active" data-page="home">⌂　Beranda</button>
-  <button data-page="video">🎥　Video AI</button>
-  <button data-page="film">🎬　Film AI</button>
-  <button data-page="image">🖼️　Gambar AI</button>
-  <button data-page="music">🎵　Musik AI</button>
-  <button data-page="voice">🎙️　Suara AI</button>
-  <button data-page="writer">✎　Penulis AI</button>
-  <button data-page="website">⌘　Pembuat Website</button>
-  <button data-page="domain">🌐　Domain & Publikasi</button>
-  <button data-page="assistant">✧　Asisten AI</button>
+  <button type="button" class="active" data-page="home">⌂　Beranda</button>
+  <button type="button" data-page="video">🎥　Video AI</button>
+  <button type="button" data-page="film">🎬　Film AI</button>
+  <button type="button" data-page="image">🖼️　Gambar AI</button>
+  <button type="button" data-page="music">🎵　Musik AI</button>
+  <button type="button" data-page="voice">🎙️　Suara AI</button>
+  <button type="button" data-page="writer">✎　Penulis AI</button>
+  <button type="button" data-page="website">⌘　Pembuat Website</button>
+  <button type="button" data-page="domain">🌐　Domain & Publikasi</button>
+  <button type="button" data-page="assistant">✧　Asisten AI</button>
  </nav>
 
  <div class="nav-label">PENGELOLAAN</div>
  <nav class="nav">
-  <button data-page="history">◷　Riwayat Kreasi</button>
-  <button data-page="settings">⚙　Pengaturan</button>
+  <button type="button" data-page="history">◷　Riwayat Kreasi</button>
+  <button type="button" data-page="settings">⚙　Pengaturan</button>
+  <a class="admin-link" href="./login.html">🔐　Admin</a>
  </nav>
 
  <div class="side-note">
   ✨ <b>Ruang Kreasi AI</b><br>
   Platform alat bantu untuk menyusun ide, konsep, prompt, tulisan,
   dan rancangan website.
+  <br><br>
+  <b>Pengelola website?</b><br>
+  Masuk melalui tombol Admin untuk membuka halaman login.
  </div>
 </aside>
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
 
 <main class="main">
 <header class="topbar">
  <div style="display:flex;align-items:center;gap:10px">
-  <button class="btn mobile-menu" id="menuBtn">☰</button>
+  <button type="button" class="btn mobile-menu" id="menuBtn" aria-label="Buka menu">☰</button>
   <div class="crumb">Roman Yosi AI Studio / <b id="pageTitle">Beranda</b></div>
  </div>
  <div class="top-actions">
   <span class="status">● Website aktif</span>
+  <a class="btn" href="./login.html">🔐 Admin</a>
   <div class="avatar">RY</div>
  </div>
 </header>
@@ -306,8 +358,9 @@ transition:.25s;box-shadow:20px 0 50px #0008
    artikel, website, dan alamat situs dalam satu tempat.
   </p>
   <div class="hero-actions">
-   <button class="btn primary" data-go="assistant">✦ Mulai berkreasi</button>
-   <button class="btn" data-go="website">Buat website</button>
+   <button type="button" class="btn primary" data-go="assistant">✦ Mulai berkreasi</button>
+   <button type="button" class="btn" data-go="website">Buat website</button>
+   <a class="btn" href="./login.html">🔐 Admin</a>
   </div>
  </div>
 
@@ -323,14 +376,14 @@ transition:.25s;box-shadow:20px 0 50px #0008
  </div>
 
  <div class="tools">
-  <button class="tool" data-go="video"><div class="tool-icon">🎥</div><h3>Video AI</h3><p>Rancang konsep video, adegan, dan arahan visual.</p><span class="tag">VIDEO</span></button>
-  <button class="tool" data-go="film"><div class="tool-icon">🎬</div><h3>Film AI</h3><p>Susun cerita, karakter, dialog, dan adegan film.</p><span class="tag">FILM</span></button>
-  <button class="tool" data-go="image"><div class="tool-icon">🖼️</div><h3>Gambar AI</h3><p>Siapkan deskripsi dan gaya gambar.</p><span class="tag">GAMBAR</span></button>
-  <button class="tool" data-go="music"><div class="tool-icon">🎵</div><h3>Musik AI</h3><p>Rancang lagu, lirik, genre, dan suasana musik.</p><span class="tag">MUSIK</span></button>
-  <button class="tool" data-go="voice"><div class="tool-icon">🎙️</div><h3>Suara AI</h3><p>Siapkan narasi, pengisi suara, dan karakter suara.</p><span class="tag">SUARA</span></button>
-  <button class="tool" data-go="writer"><div class="tool-icon">✍️</div><h3>Penulis AI</h3><p>Buat kerangka artikel, cerita, naskah, dan ide.</p><span class="tag">TULISAN</span></button>
-  <button class="tool" data-go="website"><div class="tool-icon">💻</div><h3>Pembuat Website</h3><p>Susun rancangan situs dan kode HTML awal.</p><span class="tag">WEBSITE</span></button>
-  <button class="tool" data-go="domain"><div class="tool-icon">🌐</div><h3>Domain & Publikasi</h3><p>Pilih subdomain gratis dan panduan penerbitan.</p><span class="tag">DOMAIN</span></button>
+  <button type="button" class="tool" data-go="video"><div class="tool-icon">🎥</div><h3>Video AI</h3><p>Rancang konsep video, adegan, dan arahan visual.</p><span class="tag">VIDEO</span></button>
+  <button type="button" class="tool" data-go="film"><div class="tool-icon">🎬</div><h3>Film AI</h3><p>Susun cerita, karakter, dialog, dan adegan film.</p><span class="tag">FILM</span></button>
+  <button type="button" class="tool" data-go="image"><div class="tool-icon">🖼️</div><h3>Gambar AI</h3><p>Siapkan deskripsi dan gaya gambar.</p><span class="tag">GAMBAR</span></button>
+  <button type="button" class="tool" data-go="music"><div class="tool-icon">🎵</div><h3>Musik AI</h3><p>Rancang lagu, lirik, genre, dan suasana musik.</p><span class="tag">MUSIK</span></button>
+  <button type="button" class="tool" data-go="voice"><div class="tool-icon">🎙️</div><h3>Suara AI</h3><p>Siapkan narasi, pengisi suara, dan karakter suara.</p><span class="tag">SUARA</span></button>
+  <button type="button" class="tool" data-go="writer"><div class="tool-icon">✍️</div><h3>Penulis AI</h3><p>Buat kerangka artikel, cerita, naskah, dan ide.</p><span class="tag">TULISAN</span></button>
+  <button type="button" class="tool" data-go="website"><div class="tool-icon">💻</div><h3>Pembuat Website</h3><p>Susun rancangan situs dan kode HTML awal.</p><span class="tag">WEBSITE</span></button>
+  <button type="button" class="tool" data-go="domain"><div class="tool-icon">🌐</div><h3>Domain & Publikasi</h3><p>Pilih subdomain gratis dan panduan penerbitan.</p><span class="tag">DOMAIN</span></button>
  </div>
 </section>
 
@@ -343,7 +396,7 @@ transition:.25s;box-shadow:20px 0 50px #0008
    <div class="field"><label>Gaya visual</label><select id="videoStyle"><option>Sinematik realistis</option><option>Dokumenter</option><option>Animasi 3D</option><option>Video musik</option><option>Iklan produk</option></select></div>
    <div class="field"><label>Durasi konsep</label><select id="videoDuration"><option>15 detik</option><option>30 detik</option><option>1 menit</option><option>3 menit</option><option>5 menit</option></select></div>
   </div>
-  <br><button class="btn primary" data-generate="video">Buat konsep video</button>
+  <br><button type="button" class="btn primary" data-generate="video">Buat konsep video</button>
   <div class="result" id="videoResult"></div>
   <div class="notice">Tombol ini membuat konsep dan prompt. Pembuatan berkas video sungguhan membutuhkan API video AI dan server.</div>
  </div>
@@ -358,7 +411,7 @@ transition:.25s;box-shadow:20px 0 50px #0008
    <div class="field"><label>Genre</label><select id="filmGenre"><option>Drama</option><option>Petualangan</option><option>Romantis</option><option>Misteri</option><option>Komedi</option><option>Fiksi ilmiah</option><option>Dokumenter</option></select></div>
    <div class="field"><label>Jumlah adegan</label><select id="filmScenes"><option>5 adegan</option><option>8 adegan</option><option>10 adegan</option><option>15 adegan</option></select></div>
   </div>
-  <br><button class="btn primary" data-generate="film">Susun rancangan film</button>
+  <br><button type="button" class="btn primary" data-generate="film">Susun rancangan film</button>
   <div class="result" id="filmResult"></div>
   <div class="notice">Untuk membuat film berupa video, hubungkan API video, suara, dan layanan penggabung adegan.</div>
  </div>
@@ -373,7 +426,7 @@ transition:.25s;box-shadow:20px 0 50px #0008
    <div class="field"><label>Gaya gambar</label><select id="imageStyle"><option>Fotorealistis</option><option>Ilustrasi</option><option>Anime</option><option>Lukisan</option><option>3D</option><option>Poster sinematik</option></select></div>
    <div class="field"><label>Ukuran</label><select id="imageSize"><option>Persegi 1:1</option><option>Landscape 16:9</option><option>Portrait 9:16</option><option>4:3</option></select></div>
   </div>
-  <br><button class="btn primary" data-generate="image">Buat prompt gambar</button>
+  <br><button type="button" class="btn primary" data-generate="image">Buat prompt gambar</button>
   <div class="result" id="imageResult"></div>
   <div class="notice">Gambar belum dihasilkan oleh mesin AI. Hubungkan API pembuat gambar untuk memperoleh hasil gambar yang dapat dilihat dan diunduh.</div>
  </div>
@@ -388,7 +441,7 @@ transition:.25s;box-shadow:20px 0 50px #0008
    <div class="field"><label>Genre</label><select id="musicGenre"><option>Pop akustik</option><option>Indie pop</option><option>Pop sinematik</option><option>Rock</option><option>Instrumental</option><option>Dangdut</option></select></div>
    <div class="field"><label>Jenis vokal</label><select id="musicVoice"><option>Vokal pria</option><option>Vokal wanita</option><option>Duet</option><option>Instrumental tanpa vokal</option></select></div>
   </div>
-  <br><button class="btn primary" data-generate="music">Susun konsep musik</button>
+  <br><button type="button" class="btn primary" data-generate="music">Susun konsep musik</button>
   <div class="result" id="musicResult"></div>
   <div class="notice">Audio, vokal, dan musik jadi membutuhkan API musik AI. Pastikan hak penggunaan dan lisensi hasilnya sesuai layanan penyedia.</div>
  </div>
@@ -403,7 +456,7 @@ transition:.25s;box-shadow:20px 0 50px #0008
    <div class="field"><label>Bahasa</label><select id="voiceLang"><option>Bahasa Indonesia</option><option>English</option><option>Bahasa Melayu</option></select></div>
    <div class="field"><label>Karakter suara</label><select id="voiceType"><option>Pria - hangat</option><option>Wanita - ramah</option><option>Narator dokumenter</option><option>Suara tenang</option></select></div>
   </div>
-  <br><button class="btn primary" data-generate="voice">Siapkan teks suara</button>
+  <br><button type="button" class="btn primary" data-generate="voice">Siapkan teks suara</button>
   <div class="result" id="voiceResult"></div>
   <div class="notice">Untuk menghasilkan dan mengunduh audio, hubungkan layanan text-to-speech. Jangan meniru suara seseorang tanpa izin.</div>
  </div>
@@ -418,7 +471,7 @@ transition:.25s;box-shadow:20px 0 50px #0008
    <div class="field"><label>Gaya bahasa</label><select id="writerTone"><option>Informatif dan mudah dipahami</option><option>Santai</option><option>Formal</option><option>Persuasif</option><option>Bercerita</option></select></div>
    <div class="field full"><label>Topik tulisan</label><textarea id="writerPrompt" placeholder="Masukkan topik dan poin penting yang ingin dibahas..."></textarea></div>
   </div>
-  <br><button class="btn primary" data-generate="writer">Buat kerangka tulisan</button>
+  <br><button type="button" class="btn primary" data-generate="writer">Buat kerangka tulisan</button>
   <div class="result" id="writerResult"></div>
   <div class="notice">Fitur ini membuat kerangka awal di browser. Untuk menulis artikel lengkap otomatis, sambungkan API model bahasa.</div>
  </div>
@@ -433,7 +486,7 @@ transition:.25s;box-shadow:20px 0 50px #0008
    <div class="field"><label>Jenis website</label><select id="siteType"><option>Profil / Portofolio</option><option>Berita</option><option>Toko online</option><option>Musik</option><option>Blog</option><option>Bisnis / Layanan</option></select></div>
    <div class="field full"><label>Deskripsi website</label><textarea id="siteDesc" placeholder="Jelaskan isi dan tujuan website..."></textarea></div>
   </div>
-  <br><button class="btn primary" id="makeSite">Buat kode HTML</button>
+  <br><button type="button" class="btn primary" id="makeSite">Buat kode HTML</button>
   <div class="result" id="websiteResult"></div>
  </div>
 </section>
@@ -444,12 +497,18 @@ transition:.25s;box-shadow:20px 0 50px #0008
   <p class="sub">Pilih alamat subdomain gratis untuk menerbitkan website. Nama yang ditampilkan hanya contoh.</p>
   <div class="form-grid">
    <div class="field"><label>Nama situs</label><input id="domainName" placeholder="namasitus" value="namasaya"></div>
-   <div class="field"><label>Pilih penyedia</label><select id="domainProvider"><option value="github.io">GitHub Pages — .github.io</option><option value="pages.dev">Cloudflare Pages — .pages.dev</option><option value="netlify.app">Netlify — .netlify.app</option><option value="vercel.app">Vercel — .vercel.app</option><option value="eu.org">EU.org — .eu.org (perlu persetujuan)</option></select></div>
+   <div class="field"><label>Pilih penyedia</label><select id="domainProvider">
+    <option value="github.io">GitHub Pages — .github.io</option>
+    <option value="pages.dev">Cloudflare Pages — .pages.dev</option>
+    <option value="netlify.app">Netlify — .netlify.app</option>
+    <option value="vercel.app">Vercel — .vercel.app</option>
+    <option value="eu.org">EU.org — .eu.org (perlu persetujuan)</option>
+   </select></div>
   </div>
   <div class="result show" id="domainResult">
    <small class="hint">CONTOH ALAMAT</small>
    <h2 id="domainPreview" style="color:var(--green);margin:8px 0">namasaya.github.io</h2>
-   <button class="btn" id="copyDomain">Salin alamat</button>
+   <button type="button" class="btn" id="copyDomain">Salin alamat</button>
   </div>
   <div class="notice">
    <b>Catatan domain:</b> Subdomain tersedia sesuai ketentuan penyedia.
@@ -458,10 +517,10 @@ transition:.25s;box-shadow:20px 0 50px #0008
   </div>
   <div class="section-head"><div><h2>Alamat hosting gratis</h2><p>Pilih layanan untuk membaca panduan penerbitan.</p></div></div>
   <div class="tools">
-   <a class="tool" href="https://pages.github.com/" target="_blank" rel="noopener" style="text-decoration:none"><div class="tool-icon">🐙</div><h3>GitHub Pages</h3><p>Publikasikan website statis dari repository GitHub.</p></a>
-   <a class="tool" href="https://pages.cloudflare.com/" target="_blank" rel="noopener" style="text-decoration:none"><div class="tool-icon">☁️</div><h3>Cloudflare Pages</h3><p>Hosting situs statis dengan subdomain pages.dev.</p></a>
-   <a class="tool" href="https://www.netlify.com/" target="_blank" rel="noopener" style="text-decoration:none"><div class="tool-icon">▲</div><h3>Netlify</h3><p>Terbitkan website dengan subdomain netlify.app.</p></a>
-   <a class="tool" href="https://vercel.com/" target="_blank" rel="noopener" style="text-decoration:none"><div class="tool-icon">▲</div><h3>Vercel</h3><p>Hosting aplikasi dan website dengan vercel.app.</p></a>
+   <a class="tool" href="https://pages.github.com/" target="_blank" rel="noopener noreferrer"><div class="tool-icon">🐙</div><h3>GitHub Pages</h3><p>Publikasikan website statis dari repository GitHub.</p></a>
+   <a class="tool" href="https://pages.cloudflare.com/" target="_blank" rel="noopener noreferrer"><div class="tool-icon">☁️</div><h3>Cloudflare Pages</h3><p>Hosting situs statis dengan subdomain pages.dev.</p></a>
+   <a class="tool" href="https://www.netlify.com/" target="_blank" rel="noopener noreferrer"><div class="tool-icon">▲</div><h3>Netlify</h3><p>Terbitkan website dengan subdomain netlify.app.</p></a>
+   <a class="tool" href="https://vercel.com/" target="_blank" rel="noopener noreferrer"><div class="tool-icon">▲</div><h3>Vercel</h3><p>Hosting aplikasi dan website dengan vercel.app.</p></a>
   </div>
  </div>
 </section>
@@ -471,7 +530,7 @@ transition:.25s;box-shadow:20px 0 50px #0008
   <h2>✧ Asisten AI</h2>
   <p class="sub">Tulis kebutuhanmu untuk disusun menjadi perintah yang bisa dikirim ke layanan AI.</p>
   <div class="field"><label>Perintah</label><textarea id="assistantPrompt" placeholder="Contoh: Buatkan ide video promosi untuk lagu baru..."></textarea></div>
-  <br><button class="btn primary" data-generate="assistant">Susun perintah</button>
+  <br><button type="button" class="btn primary" data-generate="assistant">Susun perintah</button>
   <div class="result" id="assistantResult"></div>
   <div class="notice">Asisten belum terhubung ke model AI. Jawaban otomatis yang memahami perintah memerlukan API dan backend.</div>
  </div>
@@ -482,7 +541,7 @@ transition:.25s;box-shadow:20px 0 50px #0008
   <h2>◷ Riwayat Kreasi</h2>
   <p class="sub">Hasil prompt dan rancangan yang disimpan pada browser ini.</p>
   <div id="historyList" class="history-empty">Belum ada riwayat kreasi.</div>
-  <br><button class="btn" id="clearHistory">Hapus riwayat di perangkat ini</button>
+  <br><button type="button" class="btn" id="clearHistory">Hapus riwayat di perangkat ini</button>
  </div>
 </section>
 
@@ -502,10 +561,13 @@ transition:.25s;box-shadow:20px 0 50px #0008
    </div>
   </div>
   <div class="notice">Jangan menaruh API key rahasia di file HTML atau repository publik. Gunakan backend/server untuk memanggil layanan AI dan membatasi penggunaan.</div>
+  <div class="notice">
+   <b>Halaman pengelola</b><br>
+   <a href="./login.html" style="color:var(--gold)">Buka halaman login Admin</a>
+  </div>
  </div>
 </section>
 
-<!-- INFORMASI LAYANAN UNTUK PENGUNJUNG DAN MESIN PENCARI -->
 <section class="seo-section" id="layanan-ai">
  <div class="workspace">
   <h2>Roman Yosi AI Studio - Platform AI Pembuat Berbagai Karya</h2>
@@ -563,12 +625,13 @@ transition:.25s;box-shadow:20px 0 50px #0008
 </section>
 
 <div class="footer">© 2026 Roman Yosi AI Studio · Dibuat untuk ruang kreasi</div>
-
 </div>
 </main>
 </div>
 
 <script>
+"use strict";
+
 const titles={
  home:"Beranda",
  video:"Video AI",
@@ -584,201 +647,227 @@ const titles={
  settings:"Pengaturan"
 };
 
-const sidebar=document.getElementById('sidebar');
+const sidebar=document.getElementById("sidebar");
+const overlay=document.getElementById("mobileOverlay");
+
+function closeMenu(){
+ sidebar.classList.remove("open");
+ overlay.classList.remove("show");
+}
 
 function go(page,updateURL=true){
- if(!titles[page]) return;
+ if(!titles[page]) page="home";
 
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById('page-'+page)?.classList.add('active');
-
- document.querySelectorAll('#nav button').forEach(b=>{
-  b.classList.toggle('active',b.dataset.page===page);
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
  });
 
- document.getElementById('pageTitle').textContent=titles[page];
- sidebar.classList.remove('open');
+ const target=document.getElementById("page-"+page);
+ if(target) target.classList.add("active");
 
- if(page==='history') renderHistory();
+ document.querySelectorAll("#nav button[data-page]").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===page);
+ });
+
+ document.getElementById("pageTitle").textContent=titles[page];
+
+ closeMenu();
+
+ if(page==="history") renderHistory();
 
  if(updateURL){
-  const newURL=page==='home'
+  const newURL=page==="home"
    ? location.pathname
-   : location.pathname+'#'+page;
+   : location.pathname+"#"+page;
 
-  history.replaceState(null,'',newURL);
+  history.replaceState(null,"",newURL);
  }
 
- window.scrollTo({top:0,behavior:'smooth'});
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-document.querySelectorAll('[data-page]').forEach(b=>{
- b.addEventListener('click',()=>go(b.dataset.page));
-});
-
-document.querySelectorAll('[data-go]').forEach(b=>{
- b.addEventListener('click',()=>go(b.dataset.go));
-});
-
-document.querySelectorAll('[data-seo-page]').forEach(a=>{
- a.addEventListener('click',e=>{
-  e.preventDefault();
-  go(a.dataset.seoPage);
+document.querySelectorAll("[data-page]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  go(button.dataset.page);
  });
 });
 
-document.getElementById('menuBtn').addEventListener('click',()=>{
- sidebar.classList.toggle('open');
+document.querySelectorAll("[data-go]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  go(button.dataset.go);
+ });
 });
 
+document.querySelectorAll("[data-seo-page]").forEach(link=>{
+ link.addEventListener("click",event=>{
+  event.preventDefault();
+  go(link.dataset.seoPage);
+ });
+});
+
+document.getElementById("menuBtn").addEventListener("click",()=>{
+ sidebar.classList.toggle("open");
+ overlay.classList.toggle("show",sidebar.classList.contains("open"));
+});
+
+overlay.addEventListener("click",closeMenu);
+
 function openPageFromURL(){
- const page=location.hash.replace('#','');
- if(titles[page]){
-  go(page,false);
- }else{
-  go('home',false);
- }
+ const page=location.hash.replace("#","").toLowerCase();
+ go(titles[page]?page:"home",false);
 }
 
-window.addEventListener('load',openPageFromURL);
-window.addEventListener('hashchange',openPageFromURL);
+window.addEventListener("load",openPageFromURL);
+window.addEventListener("hashchange",openPageFromURL);
 
 let historyItems=[];
 
 try{
- historyItems=JSON.parse(localStorage.getItem('ryai_history')||'[]');
- if(!Array.isArray(historyItems)) historyItems=[];
-}catch(e){
+ const saved=JSON.parse(localStorage.getItem("ryai_history")||"[]");
+ historyItems=Array.isArray(saved)?saved:[];
+}catch(error){
  historyItems=[];
+}
+
+function updateCount(){
+ document.getElementById("historyCount").textContent=historyItems.length;
 }
 
 function saveHistory(type,text){
  historyItems.unshift({
-  type,
-  text,
-  date:new Date().toLocaleString('id-ID')
+  type:String(type),
+  text:String(text),
+  date:new Date().toLocaleString("id-ID")
  });
 
  historyItems=historyItems.slice(0,50);
 
  try{
-  localStorage.setItem('ryai_history',JSON.stringify(historyItems));
- }catch(e){}
+  localStorage.setItem("ryai_history",JSON.stringify(historyItems));
+ }catch(error){
+  console.warn("Riwayat tidak dapat disimpan:",error);
+ }
 
  updateCount();
 }
 
-function updateCount(){
- document.getElementById('historyCount').textContent=historyItems.length;
-}
-
-function escapeHtml(s){
- return String(s).replace(/[&<>"']/g,c=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
- }[c]));
-}
-
 function renderHistory(){
- const el=document.getElementById('historyList');
+ const el=document.getElementById("historyList");
+ el.replaceChildren();
 
  if(!historyItems.length){
-  el.className='history-empty';
-  el.textContent='Belum ada riwayat kreasi.';
+  el.className="history-empty";
+  el.textContent="Belum ada riwayat kreasi.";
   return;
  }
 
- el.className='';
- el.replaceChildren();
+ el.className="";
 
- historyItems.forEach((x,i)=>{
-  const item=document.createElement('div');
-  item.className='history-item';
+ historyItems.forEach(item=>{
+  const box=document.createElement("div");
+  box.className="history-item";
 
-  const title=document.createElement('b');
-  title.textContent=x.type;
+  const heading=document.createElement("b");
+  heading.textContent=item.type||"Kreasi";
 
-  const date=document.createElement('small');
-  date.textContent=x.date;
+  const date=document.createElement("small");
+  date.textContent=item.date||"";
 
-  const content=document.createElement('div');
-  content.style.marginTop='7px';
-  content.style.color='#d7deec';
-  content.textContent=x.text.slice(0,260)+(x.text.length>260?'…':'');
+  const content=document.createElement("div");
+  content.style.marginTop="7px";
+  content.style.color="#d7deec";
+  const fullText=String(item.text||"");
+  content.textContent=fullText.slice(0,260)+(fullText.length>260?"…":"");
 
-  const button=document.createElement('button');
-  button.className='btn';
-  button.style.marginTop='8px';
-  button.textContent='Salin';
-  button.addEventListener('click',()=>copyText(x.text));
+  const copyButton=document.createElement("button");
+  copyButton.type="button";
+  copyButton.className="btn";
+  copyButton.style.marginTop="8px";
+  copyButton.textContent="Salin";
+  copyButton.addEventListener("click",()=>copyText(fullText));
 
-  item.append(title,date,content,button);
-  el.appendChild(item);
+  box.append(heading,date,content,copyButton);
+  el.appendChild(box);
  });
 }
 
-function copyText(t){
- if(navigator.clipboard&&window.isSecureContext){
-  navigator.clipboard.writeText(t)
-   .then(()=>alert('Teks berhasil disalin.'))
-   .catch(()=>fallbackCopy(t));
- }else{
-  fallbackCopy(t);
+async function copyText(text){
+ try{
+  if(navigator.clipboard&&window.isSecureContext){
+   await navigator.clipboard.writeText(String(text));
+  }else{
+   fallbackCopy(text);
+   return;
+  }
+  alert("Teks berhasil disalin.");
+ }catch(error){
+  fallbackCopy(text);
  }
 }
 
-function fallbackCopy(t){
- const a=document.createElement('textarea');
- a.value=t;
- a.style.position='fixed';
- a.style.opacity='0';
- document.body.appendChild(a);
- a.select();
+function fallbackCopy(text){
+ const area=document.createElement("textarea");
+ area.value=String(text);
+ area.style.position="fixed";
+ area.style.left="-9999px";
+ document.body.appendChild(area);
+ area.select();
 
+ let copied=false;
  try{
-  document.execCommand('copy');
-  alert('Teks disalin.');
- }catch(e){
-  alert('Tidak dapat menyalin otomatis. Silakan salin teks secara manual.');
+  copied=document.execCommand("copy");
+ }catch(error){
+  copied=false;
  }
 
- a.remove();
+ area.remove();
+
+ if(copied){
+  alert("Teks berhasil disalin.");
+ }else{
+  alert("Penyalinan otomatis gagal. Silakan salin teks secara manual.");
+ }
 }
 
 function showResult(id,title,text){
  const el=document.getElementById(id);
- el.classList.add('show');
+ if(!el) return;
+
+ el.classList.add("show");
  el.replaceChildren();
 
- const heading=document.createElement('b');
+ const heading=document.createElement("b");
  heading.textContent=title;
 
- const pre=document.createElement('pre');
+ const pre=document.createElement("pre");
  pre.textContent=text;
 
- const actions=document.createElement('div');
- actions.className='result-actions';
+ const actions=document.createElement("div");
+ actions.className="result-actions";
 
- const button=document.createElement('button');
- button.className='btn';
- button.textContent='Salin hasil';
- button.addEventListener('click',()=>copyText(text));
+ const copyButton=document.createElement("button");
+ copyButton.type="button";
+ copyButton.className="btn";
+ copyButton.textContent="Salin hasil";
+ copyButton.addEventListener("click",()=>copyText(text));
 
- actions.appendChild(button);
+ actions.appendChild(copyButton);
  el.append(heading,pre,actions);
+}
+
+function v(id){
+ const element=document.getElementById(id);
+ return element?element.value.trim():"";
 }
 
 const specs={
  video:{
-  input:'videoPrompt',
-  result:'videoResult',
-  type:'Konsep Video AI',
-  build:()=>`IDE VIDEO: ${v('videoPrompt')}
-GAYA: ${v('videoStyle')}
-DURASI: ${v('videoDuration')}
+  input:"videoPrompt",
+  result:"videoResult",
+  type:"Konsep Video AI",
+  build:()=>`IDE VIDEO: ${v("videoPrompt")}
+GAYA: ${v("videoStyle")}
+DURASI: ${v("videoDuration")}
 
 ARAHAN PRODUKSI:
 1. Buat pembuka yang menarik.
@@ -788,12 +877,12 @@ ARAHAN PRODUKSI:
 5. Akhiri dengan pesan atau visual penutup.`
  },
  film:{
-  input:'filmPrompt',
-  result:'filmResult',
-  type:'Rancangan Film AI',
-  build:()=>`IDE CERITA: ${v('filmPrompt')}
-GENRE: ${v('filmGenre')}
-JUMLAH ADEGAN: ${v('filmScenes')}
+  input:"filmPrompt",
+  result:"filmResult",
+  type:"Rancangan Film AI",
+  build:()=>`IDE CERITA: ${v("filmPrompt")}
+GENRE: ${v("filmGenre")}
+JUMLAH ADEGAN: ${v("filmScenes")}
 
 KERANGKA:
 1. Judul sementara dan premis.
@@ -803,18 +892,18 @@ KERANGKA:
 5. Arahan visual, suara, dan musik.`
  },
  image:{
-  input:'imagePrompt',
-  result:'imageResult',
-  type:'Prompt Gambar AI',
-  build:()=>`${v('imagePrompt')}, gaya ${v('imageStyle')}, komposisi ${v('imageSize')}, detail tajam, pencahayaan terarah, komposisi seimbang.`
+  input:"imagePrompt",
+  result:"imageResult",
+  type:"Prompt Gambar AI",
+  build:()=>`${v("imagePrompt")}, gaya ${v("imageStyle")}, komposisi ${v("imageSize")}, detail tajam, pencahayaan terarah, komposisi seimbang.`
  },
  music:{
-  input:'musicPrompt',
-  result:'musicResult',
-  type:'Konsep Musik AI',
-  build:()=>`TEMA: ${v('musicPrompt')}
-GENRE: ${v('musicGenre')}
-VOKAL: ${v('musicVoice')}
+  input:"musicPrompt",
+  result:"musicResult",
+  type:"Konsep Musik AI",
+  build:()=>`TEMA: ${v("musicPrompt")}
+GENRE: ${v("musicGenre")}
+VOKAL: ${v("musicVoice")}
 
 ARAHAN:
 Buat komposisi dengan intro, bait, pre-chorus bila sesuai,
@@ -822,25 +911,25 @@ chorus yang mudah diingat, bridge, dan outro.
 Jaga agar melodi dan lirik orisinal.`
  },
  voice:{
-  input:'voicePrompt',
-  result:'voiceResult',
-  type:'Naskah Suara AI',
-  build:()=>`BAHASA: ${v('voiceLang')}
-KARAKTER: ${v('voiceType')}
+  input:"voicePrompt",
+  result:"voiceResult",
+  type:"Naskah Suara AI",
+  build:()=>`BAHASA: ${v("voiceLang")}
+KARAKTER: ${v("voiceType")}
 NASKAH:
-${v('voicePrompt')}
+${v("voicePrompt")}
 
 ARAHAN BACA:
 Artikulasi jelas, tempo stabil, jeda alami,
 dan intonasi sesuai isi.`
  },
  writer:{
-  input:'writerPrompt',
-  result:'writerResult',
-  type:'Kerangka Tulisan AI',
-  build:()=>`JENIS: ${v('writerType')}
-GAYA: ${v('writerTone')}
-TOPIK: ${v('writerPrompt')}
+  input:"writerPrompt",
+  result:"writerResult",
+  type:"Kerangka Tulisan AI",
+  build:()=>`JENIS: ${v("writerType")}
+GAYA: ${v("writerTone")}
+TOPIK: ${v("writerPrompt")}
 
 KERANGKA:
 1. Buat judul yang jelas dan sesuai isi.
@@ -850,42 +939,50 @@ KERANGKA:
 5. Tutup dengan kesimpulan yang relevan.`
  },
  assistant:{
-  input:'assistantPrompt',
-  result:'assistantResult',
-  type:'Perintah Asisten AI',
+  input:"assistantPrompt",
+  result:"assistantResult",
+  type:"Perintah Asisten AI",
   build:()=>`TUGAS UNTUK ASISTEN AI:
-${v('assistantPrompt')}
+${v("assistantPrompt")}
 
 Mohon pahami kebutuhan, ajukan klarifikasi jika informasi penting kurang,
 lalu berikan hasil yang akurat dan dapat digunakan.`
  }
 };
 
-function v(id){
- return document.getElementById(id)?.value.trim()||'';
-}
+document.querySelectorAll("[data-generate]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const spec=specs[button.dataset.generate];
+  if(!spec) return;
 
-document.querySelectorAll('[data-generate]').forEach(btn=>{
- btn.addEventListener('click',()=>{
-  const s=specs[btn.dataset.generate];
-  const input=v(s.input);
+  const input=v(spec.input);
 
   if(!input){
-   alert('Silakan isi deskripsi atau perintah terlebih dahulu.');
-   document.getElementById(s.input).focus();
+   alert("Silakan isi deskripsi atau perintah terlebih dahulu.");
+   document.getElementById(spec.input).focus();
    return;
   }
 
-  const out=s.build();
-  showResult(s.result,s.type,out);
-  saveHistory(s.type,out);
+  const output=spec.build();
+  showResult(spec.result,spec.type,output);
+  saveHistory(spec.type,output);
  });
 });
 
-document.getElementById('makeSite').addEventListener('click',()=>{
- const name=v('siteName')||'Website Saya';
- const desc=v('siteDesc')||'Selamat datang di website saya.';
- const type=v('siteType');
+function escapeHtml(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[char]));
+}
+
+document.getElementById("makeSite").addEventListener("click",()=>{
+ const name=v("siteName")||"Website Saya";
+ const desc=v("siteDesc")||"Selamat datang di website saya.";
+ const type=v("siteType");
 
  const safeName=escapeHtml(name);
  const safeDesc=escapeHtml(desc);
@@ -897,6 +994,7 @@ document.getElementById('makeSite').addEventListener('click',()=>{
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${safeName}</title>
+<meta name="description" content="${safeDesc}">
 <style>
 body{margin:0;font-family:Arial,sans-serif;background:#f4f5f8;color:#222}
 header{background:#111827;color:white;padding:25px 7%}
@@ -916,62 +1014,69 @@ footer{text-align:center;padding:25px;color:#667}
 </body>
 </html>`;
 
- showResult('websiteResult','Kode HTML berhasil dibuat',code);
- saveHistory('Kode Website HTML',code);
+ showResult("websiteResult","Kode HTML berhasil dibuat",code);
+ saveHistory("Kode Website HTML",code);
 
- const old=document.getElementById('downloadSite');
- if(old) old.remove();
+ const result=document.getElementById("websiteResult");
+ const downloadButton=document.createElement("button");
+ downloadButton.type="button";
+ downloadButton.className="btn primary";
+ downloadButton.textContent="Unduh file HTML";
+ downloadButton.style.marginTop="10px";
 
- const b=document.createElement('button');
- b.id='downloadSite';
- b.className='btn primary';
- b.textContent='Unduh file HTML';
- b.style.marginTop='10px';
-
- b.addEventListener('click',()=>{
-  const blob=new Blob([code],{type:'text/html;charset=utf-8'});
+ downloadButton.addEventListener("click",()=>{
+  const blob=new Blob([code],{type:"text/html;charset=utf-8"});
   const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;
-  a.download='website-saya.html';
-  a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="website-saya.html";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
  });
 
- document.getElementById('websiteResult').appendChild(b);
+ result.appendChild(downloadButton);
 });
 
-const dn=document.getElementById('domainName');
-const dp=document.getElementById('domainProvider');
-const preview=document.getElementById('domainPreview');
+const domainName=document.getElementById("domainName");
+const domainProvider=document.getElementById("domainProvider");
+const domainPreview=document.getElementById("domainPreview");
 
 function updateDomain(){
- let n=dn.value.toLowerCase().trim()
-  .replace(/[^a-z0-9-]/g,'')
-  .replace(/^-+|-+$/g,'');
+ let name=domainName.value.toLowerCase().trim()
+  .replace(/[^a-z0-9-]/g,"")
+  .replace(/^-+|-+$/g,"");
 
- if(!n) n='namasitus';
+ if(!name) name="namasitus";
 
- preview.textContent=n+'.'+dp.value;
+ domainPreview.textContent=name+"."+domainProvider.value;
 }
 
-dn.addEventListener('input',updateDomain);
-dp.addEventListener('change',updateDomain);
+domainName.addEventListener("input",updateDomain);
+domainProvider.addEventListener("change",updateDomain);
 
-document.getElementById('copyDomain').addEventListener('click',()=>{
- copyText(preview.textContent);
+document.getElementById("copyDomain").addEventListener("click",()=>{
+ copyText(domainPreview.textContent);
 });
 
-document.getElementById('clearHistory').addEventListener('click',()=>{
- if(confirm('Hapus seluruh riwayat yang tersimpan di browser ini?')){
+document.getElementById("clearHistory").addEventListener("click",()=>{
+ if(confirm("Hapus seluruh riwayat yang tersimpan di browser ini?")){
   historyItems=[];
-  localStorage.removeItem('ryai_history');
+
+  try{
+   localStorage.removeItem("ryai_history");
+  }catch(error){
+   console.warn("Penyimpanan tidak dapat diakses:",error);
+  }
+
   updateCount();
   renderHistory();
  }
 });
 
 updateCount();
+updateDomain();
 </script>
 </body>
 </html>
